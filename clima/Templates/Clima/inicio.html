@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #4facfe, #00c6ff);
+            padding: 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 30px 25px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .titulo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .titulo h1 {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+
+        .titulo p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .buscador {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .buscador input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .buscador button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            color: #0077b6;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buscador button:hover {
+            transform: scale(1.05);
+            background: #f1f1f1;
+        }
+
+        .error {
+            background: rgba(255, 0, 0, 0.18);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .clima-info {
+            text-align: center;
+        }
+
+        .ciudad {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .pais {
+            font-size: 15px;
+            margin-top: 4px;
+            opacity: 0.9;
+        }
+
+        .fecha {
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .icono-clima {
+            width: 90px;
+            margin: 15px 0 5px;
+        }
+
+        .temperatura {
+            font-size: 52px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .descripcion {
+            font-size: 20px;
+            text-transform: capitalize;
+            margin-bottom: 20px;
+        }
+
+        .detalles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .detalle-box {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .detalle-box h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        .detalle-box p {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .forecast {
+            margin-top: 25px;
+        }
+
+        .forecast h2 {
+            margin-bottom: 10px;
+        }
+
+        .forecast-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .forecast-card {
+            background: rgba(255,255,255,0.18);
+            padding: 10px;
+            border-radius: 12px;
+            width: 120px;
+            text-align: center;
+        }
+
+        .forecast-card img {
+            width: 50px;
+        }
+
+        @media (max-width: 500px) {
+            .buscador {
+                flex-direction: column;
+            }
+
+            .buscador button {
+                width: 100%;
+            }
+
+            .temperatura {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="card">
+            <div class="titulo">
+                <h1>Clima Actual</h1>
+                <p>Consulta rápida del clima por ciudad</p>
+            </div>
+
+            <form method="get" class="buscador">
+                <input type="text" name="ciudad" placeholder="Ej: Asuncion, Madrid, Buenos Aires" value="{{ ciudad }}">
+                <button type="submit">Buscar</button>
+            </form>
+
+            {% if error %}
+                <div class="error">
+                    <p><strong>{{ error }}</strong></p>
+                </div>
+            {% elif ciudad and temperatura %}
+                <div class="clima-info">
+                    <div class="ciudad">{{ ciudad }}</div>
+                    <div class="pais">{{ pais }}</div>
+                    <div class="fecha">{{ fecha_hora }}</div>
+
+                    <img class="icono-clima" src="https:{{ icono }}" alt="Icono del clima">
+
+                    <div class="temperatura">{{ temperatura }}°C</div>
+                    <div class="descripcion">{{ descripcion }}</div>
+
+                    <div class="detalles">
+                        <div class="detalle-box">
+                            <h3>Sensación térmica</h3>
+                            <p>{{ sensacion }}°C</p>
+                        </div>
+
+                        <div class="detalle-box">
+                            <h3>Humedad</h3>
+                            <p>{{ humedad }}%</p>
+                        </div>
+
+                        <div class="detalle-box">
+                            <h3>Viento</h3>
+                            <p>{{ viento }} km/h</p>
+                        </div>
+
+                        <div class="detalle-box">
+                            <h3>Estado</h3>
+                            <p>{{ descripcion }}</p>
+                        </div>
+                    </div>
+
+                    <!-- PRONÓSTICO -->
+                    <div class="forecast">
+                        <h2>Pronóstico 3 días</h2>
+
+                        <div class="forecast-container">
+                            {% for dia in forecast %}
+                                <div class="forecast-card">
+                                    <p style="font-size:13px;">{{ dia.fecha }}</p>
+                                    <img src="https:{{ dia.icono }}">
+                                    <p style="font-size:14px;">{{ dia.descripcion }}</p>
+                                    <p><strong>{{ dia.max }}° / {{ dia.min }}°</strong></p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
