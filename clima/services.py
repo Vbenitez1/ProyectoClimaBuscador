@@ -1,5 +1,6 @@
 import requests
 
+
 def obtener_clima(ciudad, api_key):
     url = "http://api.weatherapi.com/v1/forecast.json"
 
@@ -13,9 +14,11 @@ def obtener_clima(ciudad, api_key):
     try:
         response = requests.get(url, params=params, timeout=10)
         response.raise_for_status()
+
         data = response.json()
 
         forecast = []
+
         for dia in data["forecast"]["forecastday"]:
             forecast.append({
                 "fecha": dia["date"],
@@ -40,10 +43,16 @@ def obtener_clima(ciudad, api_key):
         }
 
     except requests.exceptions.Timeout:
-        return {"error": "La solicitud tardó demasiado."}
+        return {
+            "error": "La solicitud tardó demasiado."
+        }
 
     except requests.exceptions.HTTPError:
-        return {"error": "Ciudad inválida o error en API."}
+        return {
+            "error": "Ciudad inválida o error en API."
+        }
 
     except requests.exceptions.RequestException:
-        return {"error": "Error de conexión."}
+        return {
+            "error": "Error de conexión."
+        }
